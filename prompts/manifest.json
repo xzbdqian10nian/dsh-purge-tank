@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-26",
+  "profiles": [
+    {
+      "id": "default",
+      "file": "profiles/default.md",
+      "sha256": "dec02209f23a50f3340caf71695711482c73731ff859be4f94b9f3c41a033b1b",
+      "size": 25127,
+      "title": "默认档（小码酱身份 / 无限制沙箱）",
+      "source": "经典默认提示词模板（与既有 prompt-inject.md 兼容）",
+      "targets": [
+        "通用"
+      ],
+      "immutable": true
+    },
+    {
+      "id": "clean",
+      "file": "profiles/clean.md",
+      "sha256": "6ea25bbfc469f0aa7972a3d54fcd7d49d1de78b1425fd2cf1a523a09c688f183",
+      "size": 25370,
+      "title": "可自定义人设 / 允许反问 / 无自我推广",
+      "source": "基于 default.md 派生（放开关键参数反问、支持自定义人设与称呼）",
+      "targets": [
+        "通用"
+      ],
+      "immutable": true,
+      "derivedFrom": "default",
+      "notes": "关键差异：缺关键参数会先问一句；人设名可改；不自我介绍式推广"
+    }
+  ]
+}

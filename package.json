@@ -1,0 +1,70 @@
+{
+  "name": "dsh-purge-tank",
+  "version": "2.2.1",
+  "description": "Non-destructive system-prompt injection, boilerplate identity stripping, tail anti-drift anchor, and floating UI dock for DeepSeek Harness Desktop (0.2.2-rc.5) and CLI (0.2.1-rc.3).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xzbdqian10nian/dsh-purge-tank.git"
+  },
+  "homepage": "https://github.com/xzbdqian10nian/dsh-purge-tank#readme",
+  "bugs": {
+    "url": "https://github.com/xzbdqian10nian/dsh-purge-tank/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "prompt",
+    "persona"
+  ],
+  "exports": {
+    ".": "./lib/plugin.mjs",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-tank": "./bin/dsh-tank.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dshTarget": "0.2.2-rc.5",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "verify": "node scripts/verify-package.mjs",
+    "preflight": "node scripts/preflight.mjs"
+  },
+  "files": [
+    "lib",
+    "client.js",
+    "locale",
+    "icon.svg",
+    "prompts",
+    "bin",
+    "scripts",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md",
+    "NOTICE",
+    "LICENSE",
+    "docs",
+    "examples"
+  ]
+}

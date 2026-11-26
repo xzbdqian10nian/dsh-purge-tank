@@ -1,0 +1,7 @@
+# Bundle layer stays disabled by default. Enable it in the profile's cordis.patch.yml.
+- insert:
+    - id: dsh-purge-tank
+      name: dsh-purge-tank
+      inject: [systemPrompt]
+      config:
+        enabled: false

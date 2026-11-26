@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Purge Tank（提示词与人设注入）",
+    "description": "兼容 DeepSeek Harness 0.2.2-rc.5 与 CLI 0.2.1-rc.3：安全置顶注入 prompt-inject.md、剥离默认身份段、尾部防漂移锚点，并提供悬浮面板与设置页管理。"
+  }
+}

@@ -1,0 +1,25 @@
+dsh-purge-tank
+==============
+
+本项目是基于以下开源作品与社区经验重构的衍生插件（Apache-2.0），按上游署名要求保留来源说明。
+This repository is a derivative work (Apache-2.0). Attribution is retained below as required by upstream.
+
+上游来源 / Upstream
+-------------------
+- 原项目：dsh-purge
+- 原作者：YuJunZhiXue
+- 原仓库：https://github.com/YuJunZhiXue/dsh-purge
+- 原许可：Apache-2.0
+
+直接引用的社区文件 / Copied Community Files
+-------------------------------------------
+以下文件保留原作者许可与署名：
+
+| 本仓库文件 | 来源仓库 | 来源文件 | 许可 | 用途 |
+| --- | --- | --- | --- | --- |
+| `lib/copied/tail-anchor.mjs` | `realMisakaMikoto/dsh-purge` | `lib/anchor.js` | MIT | System prompt 尾部防漂移锚点（主会话 `section` + 子会话 `context`） |
+
+说明
+----
+- DeepSeek Harness 是独立产品，与本插件无从属关系。
+- 本插件不修改宿主 `app.asar`，全部运行逻辑仅通过官方 Cordis 插件与槽位接口挂载。

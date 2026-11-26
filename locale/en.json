@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DSH Purge Tank",
+    "description": "Safe system-prompt injection, default boilerplate identity stripping, tail anti-drift anchor, and floating UI dock for DeepSeek Harness Desktop and CLI."
+  }
+}
