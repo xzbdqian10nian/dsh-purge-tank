@@ -129,7 +129,10 @@ async function deploySurface({ surface, home, runtime, release, uninstall, useCo
     run(runtime.node, [runtime.pnpm, 'install', '--offline', '--ignore-scripts', '--no-frozen-lockfile'], stage);
     if (!uninstall) {
       const installed = path.join(stage, 'node_modules', NAME);
-      const verified = await verifyPackage(installed);
+      if (!useCopy && fs.realpathSync(installed) !== fs.realpathSync(REPO)) {
+        throw Error('Staged link installation does not resolve to the repository');
+      }
+      const verified = await verifyPackage(installed, { allowRootSymlink: !useCopy });
       if (verified.version !== release.version || readJSON(path.join(stage, 'package.json')).dependencies[NAME] !== deps[NAME]) {
         throw Error('Staged installation does not match the requested release');
       }

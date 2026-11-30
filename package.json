@@ -1,6 +1,6 @@
 {
   "name": "dsh-purge-tank",
-  "version": "2.2.1",
+  "version": "2.2.2",
   "description": "Non-destructive system-prompt injection, boilerplate identity stripping, tail anti-drift anchor, and floating UI dock for DeepSeek Harness Desktop (0.2.2-rc.5) and CLI (0.2.1-rc.3).",
   "type": "module",
   "license": "Apache-2.0",
@@ -33,6 +33,7 @@
     "node": ">=22"
   },
   "dshTarget": "0.2.2-rc.5",
+  "dshCliTarget": "0.2.1-rc.3",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
