@@ -7,6 +7,7 @@ import * as plugin from '../lib/plugin.mjs';
 import { INJECT_SECTION, rewriteAssembly, sanitizeWebUntrustedText } from '../lib/inject.mjs';
 import { ANCHOR_SECTION, CHILD_ANCHOR_CONTEXT } from '../lib/copied/tail-anchor.mjs';
 import { writeRuntimeState } from '../lib/profiles.mjs';
+import { setSessionSwitch } from '../lib/session-switch.mjs';
 import { savePreset, selectPreset, updateVariables } from '../lib/composer.mjs';
 
 function fakeCtx({ withCompleteMinimal = false } = {}) {
@@ -134,26 +135,29 @@ test('modular 模式动态编译预设与变量并支持 anchor 运行时关闭'
     updateVariables({ char: '星河', user: 'Tank' }, home);
     selectPreset('dev-compact', home);
     writeRuntimeState({ promptMode: 'modular', anchor: true }, home);
+    setSessionSwitch(home, 'session-test-modular', true);
 
     const { ctx, sections } = fakeCtx();
     const dispose = plugin.apply(ctx, { enabled: true });
     const injectSec = sections.find((s) => s.name === INJECT_SECTION);
     const anchorSec = sections.find((s) => s.name === ANCHOR_SECTION);
+    const enabledCtx = { session: { id: 'session-test-modular' } };
     assert.ok(injectSec.text().includes('你的名字是 星河；用户是 Tank。'));
-    assert.ok(anchorSec.text().includes('[OPERATOR ANCHOR'));
+    assert.ok(anchorSec.text(enabledCtx).includes('[OPERATOR ANCHOR'));
 
     // 运行时关闭锚点免重启生效
     writeRuntimeState({ anchor: false }, home);
-    assert.equal(anchorSec.text(), '');
+    assert.equal(anchorSec.text(enabledCtx), '');
     dispose();
   });
 });
 
 test('minimal 等 complete:true 预设：assemble 包装层补回注入与锚点且不报错', async () => {
   await withHome(async (home) => {
+    setSessionSwitch(home, 'session-test-minimal', true);
     const { ctx } = fakeCtx({ withCompleteMinimal: true });
     const dispose = plugin.apply(ctx, { enabled: true });
-    const out = await ctx.systemPrompt.assemble();
+    const out = await ctx.systemPrompt.assemble({ session: { id: 'session-test-minimal' } });
     assert.equal(out.sections[0].name, INJECT_SECTION);
     assert.equal(out.sections[0].text, 'INJECT BODY');
     assert.equal(out.sections[out.sections.length - 1].name, ANCHOR_SECTION);
@@ -195,7 +199,8 @@ test('没有 prompt-inject.md 时不崩，section text() 返回空串', () => {
 
 test('modular 槽位契约：关闭 subagent-anchor 返回空串；仅尾部预设正常注入；启动关锚点运行时可打开', async () => {
   await withHome(async (home) => {
-    const subagentCtx = { agent: { session: { header: { origin: 'subagent', delegationDepth: 1 } } } };
+    const subagentCtx = { agent: { session: { id: 'session-test-slot', header: { origin: 'subagent', delegationDepth: 1 } } } };
+    setSessionSwitch(home, 'session-test-slot', true);
 
     // (a) modular preset with disabled subagent-anchor yields ''
     savePreset({
@@ -216,16 +221,16 @@ test('modular 槽位契约：关闭 subagent-anchor 返回空串；仅尾部预�
     const childCtx = contexts.find((c) => c.name === CHILD_ANCHOR_CONTEXT);
     assert.ok(anchorSec, '启动时即使 anchor:false 也必须注册 ANCHOR_SECTION');
     assert.ok(childCtx, '启动时即使 anchor:false 也必须注册 CHILD_ANCHOR_CONTEXT');
-    assert.equal(anchorSec.text(), '');
+    assert.equal(anchorSec.text(subagentCtx), '');
     assert.equal(childCtx.text(subagentCtx), '');
 
     // 运行时打开 anchor 并切回 raw-file，双锚点立即可用
     writeRuntimeState({ anchor: true }, home);
-    assert.equal(anchorSec.text(), 'TAIL ONLY CONTENT');
+    assert.equal(anchorSec.text(subagentCtx), 'TAIL ONLY CONTENT');
     assert.equal(childCtx.text(subagentCtx), ''); // subagent-anchor disabled in preset!
 
     writeRuntimeState({ promptMode: 'raw-file', anchor: true }, home);
-    assert.ok(anchorSec.text().includes('[OPERATOR ANCHOR'));
+    assert.ok(anchorSec.text(subagentCtx).includes('[OPERATOR ANCHOR'));
     assert.ok(childCtx.text(subagentCtx).includes('[SUBAGENT ANCHOR'));
     dispose();
   });
@@ -245,6 +250,7 @@ test('tail-only 预设在 rewriteAssembly 与 assemble 包装层中正常注入 
   assert.equal(pure.assembly.sections[pure.assembly.sections.length - 1].text, 'PURE TAIL');
 
   await withHome(async (home) => {
+    setSessionSwitch(home, 'session-test-tail', true);
     savePreset({
       id: 'tail-only',
       name: '仅尾部',
@@ -255,7 +261,7 @@ test('tail-only 预设在 rewriteAssembly 与 assemble 包装层中正常注入 
     writeRuntimeState({ promptMode: 'modular', anchor: true }, home);
     const { ctx } = fakeCtx({ withCompleteMinimal: true });
     const dispose = plugin.apply(ctx, { enabled: true });
-    const out = await ctx.systemPrompt.assemble();
+    const out = await ctx.systemPrompt.assemble({ session: { id: 'session-test-tail' } });
     assert.equal(out.sections.some((s) => s.name === INJECT_SECTION), false);
     assert.equal(out.sections[out.sections.length - 1].name, ANCHOR_SECTION);
     assert.equal(out.sections[out.sections.length - 1].text, 'TAIL ANCHOR BODY');

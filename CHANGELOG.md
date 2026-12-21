@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0 — 2026-12-20
+
+- 加了**每个对话单独的开关**，默认关闭。新对话不注入，想用就点对话顶部的 `Purge Tank` 胶囊；插件详情页、设置页和悬浮面板里也有同一个开关。关掉后下一轮会撤回已经写进去的提示词和锚点——以前在老对话里关了还会残留。
+- 修了开关点了没反应的几个问题：按钮现在乐观更新，失败会把原因显示出来，不再吞错。
+- 适配 DeepSeek Harness 0.3.0 的 system-prompt 增量更新规则，`engines.dsh` 改为 `>=0.2.1-rc.3 <0.4.0`，`dshTarget` 升到 `0.3.0-rc.4`。
+- 补上 Windows / Linux 安装与更新探测：桌面目录自动发现、版本读到 `desktop-runtime.json`、`tasklist` 查进程、新增 `scripts/dsh-cli.cmd` 和 `.ps1`。macOS 的 Apple Silicon 和 Intel 本来就用同一份纯 JS 包，无需分开下载。
+- 新增 `scripts/install-windows.cmd` 一键安装器，以及 `INSTALL-WINDOWS.md` 说明。
+
 ## 2.2.2 — 2026-11-29
 
 - **模块化提示词工作台**：新增宿主无关编排引擎 `lib/composer.mjs` 与标准模块库 `prompts/blocks.json`，将提示词拆分为 13 个可独立开关、排序、编辑与切槽位（`head` / `tail` / `subagent`）的模块，并支持新增自定义条目。

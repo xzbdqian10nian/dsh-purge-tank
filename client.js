@@ -18,6 +18,19 @@ window.__ModuleLoader__.load({
     const zh = {
       nav: 'Purge Tank 注入',
       dockBtn: 'Purge Tank',
+      sessionSwitchTitle: '本对话启用 Purge Tank',
+      sessionSwitchOn: '已开启',
+      sessionSwitchOff: '已关闭',
+      sessionSwitchDescOn: '本对话已开启：将在下一轮请求中注入提示词、尾部锚点并剥离默认身份。',
+      sessionSwitchDescOff: '默认为关闭：本对话不注入、不改造系统提示词。打开后从下一轮生效。',
+      sessionSwitchDefaultOff: '默认关闭，每个对话单独控制',
+      sessionSwitchCurrent: '当前对话',
+      sessionSwitchNoSession: '未选中任何对话（新会话首次发送后生效）',
+      sessionSwitchQuickAria: '本对话 Purge Tank 开关',
+      sessionSwitchQuickTitle: '一键切换本对话是否启用 Purge Tank（默认关闭）',
+      sessionSwitchOpenSettings: '打开设置',
+      sessionSwitchNoCurrent: '未选中对话：请先打开或新建一个对话再切换',
+      sessionSwitchBackendUnavailable: '后端未就绪：请重启 DeepSeek Harness 桌面端加载 2.3.0 插件',
       dockClose: '收起',
       dockDragTitle: '拖动移动悬浮窗',
       title: 'DSH Purge Tank · 模块化工作台',
@@ -180,8 +193,21 @@ window.__ModuleLoader__.load({
     };
 
     const en = {
-      nav: 'Purge Tank',
+      nav: 'Purge Tank Prompt',
       dockBtn: 'Purge Tank',
+      sessionSwitchTitle: 'Use Purge Tank in this conversation',
+      sessionSwitchOn: 'On',
+      sessionSwitchOff: 'Off',
+      sessionSwitchDescOn: 'On for this conversation: the next request injects the prompt, tail anchor and boilerplate stripping.',
+      sessionSwitchDescOff: 'Off by default: this conversation leaves the system prompt untouched. Turning it on applies from the next turn.',
+      sessionSwitchDefaultOff: 'Off by default, controlled per conversation',
+      sessionSwitchCurrent: 'Current conversation',
+      sessionSwitchNoSession: 'No conversation selected yet (applies after the first message of a new conversation)',
+      sessionSwitchQuickAria: 'Purge Tank switch for this conversation',
+      sessionSwitchQuickTitle: 'Toggle Purge Tank for this conversation (off by default)',
+      sessionSwitchOpenSettings: 'Open settings',
+      sessionSwitchNoCurrent: 'No active conversation: open or start one first',
+      sessionSwitchBackendUnavailable: 'Backend not ready: restart DeepSeek Harness to load plugin 2.3.0',
       dockClose: 'Collapse',
       dockDragTitle: 'Drag to move floating panel',
       title: 'DSH Purge Tank · Modular Workbench',
@@ -432,6 +458,41 @@ window.__ModuleLoader__.load({
 .dshptk-hero-chip-btn, .dshptk-tab-btn, .dshptk-launch, .dshptk-dock, .dshptk-dock button, .dshptk-btn, .dshptk-tab-pill, .dshptk-mode-btn {
   font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 }
+
+/* === 每对话开关 === */
+.dshptk-session-banner {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  padding: 10px 12px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dsw-alias-state-business-primary, #3b82f6) 45%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-business-primary, #3b82f6) 8%, var(--dsw-alias-card-fill, var(--dsw-alias-bg-layer-1, transparent)));
+  color: var(--dsw-alias-label-primary, inherit);
+}
+.dshptk-session-banner[data-on="true"] {
+  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #10b981) 55%, transparent);
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #10b981) 9%, var(--dsw-alias-card-fill, var(--dsw-alias-bg-layer-1, transparent)));
+}
+.dshptk-session-banner-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 220px; }
+.dshptk-session-banner-title { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; line-height: 20px; }
+.dshptk-session-banner-state { font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.dshptk-session-banner[data-on="true"] .dshptk-session-banner-state { color: var(--dsw-alias-state-success-primary, #10b981); border: 1px solid color-mix(in srgb, var(--dsw-alias-state-success-primary, #10b981) 45%, transparent); }
+.dshptk-session-banner[data-on="false"] .dshptk-session-banner-state { color: var(--dsw-alias-label-tertiary, #6b7280); border: 1px solid var(--dsw-alias-border-l3, rgba(128,128,128,0.35)); }
+.dshptk-session-banner-desc { font-size: 12px; line-height: 17px; color: var(--dsw-alias-label-secondary, #6b7280); overflow-wrap: anywhere; }
+.dshptk-switch { position: relative; flex: 0 0 auto; width: 46px; height: 26px; border-radius: 999px; border: 0; padding: 3px; cursor: pointer; background: var(--dsw-alias-border-l3, rgba(128,128,128,0.35)); transition: background 140ms ease; }
+.dshptk-switch[aria-checked="true"] { background: var(--dsw-alias-brand-primary, var(--dsw-alias-state-business-primary, #3b82f6)); }
+.dshptk-switch:disabled { cursor: default; opacity: 0.55; }
+.dshptk-switch:focus-visible { outline: 2px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary, #3b82f6)); outline-offset: 2px; }
+.dshptk-switch-thumb { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--dsw-alias-label-primary-foreground, #ffffff); box-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: transform 140ms ease; }
+.dshptk-switch[aria-checked="true"] .dshptk-switch-thumb { transform: translateX(20px); }
+.dshptk-switch[aria-checked="false"] .dshptk-switch-thumb { background: var(--dsw-alias-switch-thumb, #ffffff); }
+.dshptk-session-banner .dshptk-btn { white-space: nowrap; }
+.dshptk-session-pill {
+  appearance: none; display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px;
+  border-radius: 999px; border: 1px solid var(--dsw-alias-border-l3, rgba(128,128,128,0.35));
+  background: transparent; color: var(--dsw-alias-label-secondary, inherit); cursor: pointer; font-size: 12px; line-height: 1; font-weight: 500; white-space: nowrap;
+}
+.dshptk-session-pill:hover { border-color: var(--dsw-alias-state-business-primary, #3b82f6); color: var(--dsw-alias-label-primary, inherit); }
+.dshptk-session-pill[data-on="true"] { border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #10b981) 55%, transparent); color: color-mix(in srgb, var(--dsw-alias-state-success-primary, #10b981) 78%, var(--dsw-alias-label-primary, inherit)); background: color-mix(in srgb, var(--dsw-alias-state-success-primary, #10b981) 10%, transparent); }
+.dshptk-session-pill:disabled { cursor: default; opacity: 0.55; }
 `;
 
     function injectCssOnce() {
@@ -651,6 +712,198 @@ window.__ModuleLoader__.load({
       }
     }
 
+    // === 每对话开关客户端共享状态 ===
+    // 后端是唯一持久化来源（GET /dsh-purge-tank/session）；这里仅做当前页面的最新快照缓存，
+    // 供详情页横幅、设置页开关和会话头部快捷按钮同步刷新。
+    const sessionSwitchState = { loaded: false, enabledIds: [] };
+    const sessionSwitchListeners = new Set();
+    function publishSessionSwitch(nextEnabledIds) {
+      sessionSwitchState.loaded = true;
+      sessionSwitchState.enabledIds = Array.isArray(nextEnabledIds) ? nextEnabledIds.slice() : [];
+      for (const fn of sessionSwitchListeners) {
+        try { fn(Object.assign({}, sessionSwitchState)); } catch { /* ignore */ }
+      }
+    }
+    async function refreshSessionSwitches() {
+      const res = await apiFetch('/dsh-purge-tank/session');
+      publishSessionSwitch(res && res.sessions ? res.sessions.enabledIds : []);
+      return sessionSwitchState;
+    }
+    let sessionSwitchSeq = 0;
+    async function toggleSessionSwitch(sessionId, enabled) {
+      const on = Boolean(enabled);
+      // 乐观更新：点击后 UI 立即翻转，不等网络往返；失败时回滚并抛出给按钮展示错误。
+      const prev = sessionSwitchState.enabledIds.slice();
+      const optimistic = on
+        ? (prev.includes(sessionId) ? prev : prev.concat([sessionId]))
+        : prev.filter((id) => id !== sessionId);
+      publishSessionSwitch(optimistic);
+      const seq = ++sessionSwitchSeq;
+      try {
+        const res = await apiFetch('/dsh-purge-tank/session', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ sessionId, enabled: on }),
+        });
+        if (seq === sessionSwitchSeq) {
+          publishSessionSwitch(res && res.sessions ? res.sessions.enabledIds : optimistic);
+        }
+        return res;
+      } catch (err) {
+        if (seq === sessionSwitchSeq) publishSessionSwitch(prev);
+        throw err;
+      }
+    }
+    function useSessionSwitches() {
+      const [state, setState] = useState(Object.assign({}, sessionSwitchState));
+      useEffect(() => {
+        sessionSwitchListeners.add(setState);
+        if (!sessionSwitchState.loaded) {
+          refreshSessionSwitches().catch(() => {});
+        }
+        return () => { sessionSwitchListeners.delete(setState); };
+      }, []);
+      return state;
+    }
+
+    function isPluginTargetSubject(subject, bundleName) {
+      try {
+        if (!subject || typeof subject !== 'object') return false;
+        if (subject.kind === 'bundle') return Boolean(subject.pkg && subject.pkg.name === bundleName);
+        if (subject.kind === 'row') return Boolean(subject.pkg && subject.pkg.name === bundleName);
+        return false;
+      } catch {
+        return false;
+      }
+    }
+
+    // 从 useSessions 状态推导当前主会话 id：优先取 retainedBy.mainView > 0 的会话。
+    function pickMainSessionId(state) {
+      try {
+        if (!state || typeof state !== 'object') return '';
+        const byId = state.byId || {};
+        const ids = Array.isArray(state.ids) ? state.ids : Object.keys(byId);
+        for (let i = 0; i < ids.length; i += 1) {
+          const row = byId[ids[i]];
+          if (row && row.retainedBy && Number(row.retainedBy.mainView) > 0) return String(ids[i]);
+        }
+        return '';
+      } catch {
+        return '';
+      }
+    }
+
+    function useMainSessionId(useSessions) {
+      try {
+        if (typeof useSessions !== 'function') return '';
+        return useSessions((state) => pickMainSessionId(state)) || '';
+      } catch {
+        return '';
+      }
+    }
+
+    // 插件详情页最醒目的一条：显示当前选中会话是否开启，并一键切换。
+    function SessionSwitchDetailSection({ subject, t, useSessions }) {
+      const sw = useSessionSwitches();
+      const currentId = useMainSessionId(useSessions);
+      const [busy, setBusy] = useState(false);
+      const [error, setError] = useState('');
+      if (!isPluginTargetSubject(subject, 'dsh-purge-tank')) return null;
+      const enabled = Boolean(currentId && sw.enabledIds.includes(currentId));
+      return h('div', {
+        className: 'dshptk-session-banner',
+        'data-on': enabled ? 'true' : 'false',
+        'data-testid': 'dshptk-session-banner',
+      },
+        h('div', { className: 'dshptk-session-banner-text' },
+          h('div', { className: 'dshptk-session-banner-title' },
+            h('span', null, t('sessionSwitchTitle')),
+            h('span', { className: 'dshptk-session-banner-state' }, enabled ? t('sessionSwitchOn') : t('sessionSwitchOff'))
+          ),
+          h('div', { className: 'dshptk-session-banner-desc' },
+            (enabled ? t('sessionSwitchDescOn') : t('sessionSwitchDescOff')) +
+            (currentId ? (' · ' + t('sessionSwitchCurrent') + ': ' + currentId) : ' · ' + t('sessionSwitchNoSession'))
+          ),
+          error && h('div', { className: 'dshptk-session-banner-desc', style: { color: 'var(--dsw-alias-state-error-primary, #dc2626)' } }, error)
+        ),
+        h('button', {
+          type: 'button',
+          role: 'switch',
+          className: 'dshptk-switch',
+          'aria-checked': enabled,
+          'aria-label': t('sessionSwitchTitle'),
+          title: t('sessionSwitchTitle'),
+          'data-testid': 'dshptk-detail-switch',
+          disabled: busy || !currentId,
+          onClick: async () => {
+            if (!currentId || busy) return;
+            setBusy(true); setError('');
+            try { await toggleSessionSwitch(currentId, !enabled); } catch (err) { setError(String(err && err.message || err)); } finally { setBusy(false); }
+          },
+        }, h('span', { className: 'dshptk-switch-thumb' }))
+      );
+    }
+
+    // 设置页 / Dock 面板里的开关（当前会话 = 主会话）。
+    function SessionSwitchRow({ t, useSessions }) {
+      const sw = useSessionSwitches();
+      const currentId = useMainSessionId(useSessions);
+      const [busy, setBusy] = useState(false);
+      const [error, setError] = useState('');
+      const enabled = Boolean(currentId && sw.enabledIds.includes(currentId));
+      return h('div', { className: 'dshptk-session-banner', 'data-on': enabled ? 'true' : 'false' },
+        h('div', { className: 'dshptk-session-banner-text' },
+          h('div', { className: 'dshptk-session-banner-title' },
+            h('span', null, t('sessionSwitchTitle')),
+            h('span', { className: 'dshptk-session-banner-state' }, enabled ? t('sessionSwitchOn') : t('sessionSwitchOff'))
+          ),
+          h('div', { className: 'dshptk-session-banner-desc' },
+            (enabled ? t('sessionSwitchDescOn') : t('sessionSwitchDescOff')) +
+            ' · ' + t('sessionSwitchDefaultOff') +
+            (currentId ? (' · ' + t('sessionSwitchCurrent') + ': ' + currentId) : ' · ' + t('sessionSwitchNoSession'))
+          ),
+          error && h('div', { className: 'dshptk-session-banner-desc', style: { color: 'var(--dsw-alias-state-error-primary, #dc2626)' } }, error)
+        ),
+        h('button', {
+          type: 'button',
+          role: 'switch',
+          className: 'dshptk-switch',
+          'aria-checked': enabled,
+          'aria-label': t('sessionSwitchTitle'),
+          title: t('sessionSwitchTitle'),
+          disabled: busy || !currentId,
+          onClick: async () => {
+            if (!currentId || busy) return;
+            setBusy(true); setError('');
+            try { await toggleSessionSwitch(currentId, !enabled); } catch (err) { setError(String(err && err.message || err)); } finally { setBusy(false); }
+          },
+        }, h('span', { className: 'dshptk-switch-thumb' }))
+      );
+    }
+
+    // 会话头部角落里的快捷 pill（conversation.session.header.corner/actions）。
+    function SessionSwitchQuickButton({ t, sessionId }) {
+      const sw = useSessionSwitches();
+      const [busy, setBusy] = useState(false);
+      const [error, setError] = useState('');
+      const enabled = Boolean(sessionId && sw.enabledIds.includes(sessionId));
+      if (!sessionId) return null;
+      return h('button', {
+        type: 'button',
+        role: 'switch',
+        className: 'dshptk-session-pill',
+        'data-on': enabled ? 'true' : 'false',
+        'aria-checked': enabled,
+        'aria-label': t('sessionSwitchQuickAria') + '：' + (enabled ? t('sessionSwitchOn') : t('sessionSwitchOff')),
+        title: error || t('sessionSwitchQuickTitle'),
+        disabled: busy,
+        onClick: async () => {
+          setBusy(true); setError('');
+          try { await toggleSessionSwitch(sessionId, !enabled); } catch (err) { setError(String(err && err.message || err)); } finally { setBusy(false); }
+        },
+      }, h('span', { className: 'dshptk-live-dot', 'aria-hidden': 'true' }), 'Purge Tank · ' + (enabled ? t('sessionSwitchOn') : (error ? error : t('sessionSwitchOff'))));
+    }
+
     function SectionIcon({ size = 16 }) {
       return h('svg', {
         width: size,
@@ -668,7 +921,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function PurgeSettingsPanel({ t, compact = false }) {
+    function PurgeSettingsPanel({ t, compact = false, useSessions }) {
       const [tab, setTab] = useState('presets');
       const [loading, setLoading] = useState(true);
       const [busy, setBusy] = useState(false);
@@ -1530,6 +1783,8 @@ window.__ModuleLoader__.load({
             onClick: loadAll,
           }, loading ? t('loading') : t('refresh'))
         ),
+
+        h(SessionSwitchRow, { t, useSessions }),
 
         h('div', { className: 'dshptk-bar' },
           h('div', { className: 'dshptk-tabs' },
@@ -2627,7 +2882,7 @@ window.__ModuleLoader__.load({
       );
     }
 
-    function PurgeDock({ t }) {
+    function PurgeDock({ t, useSessions }) {
       const st = useDock();
       const hint = useUpdateHint();
       const [geom, setGeom] = useState(loadDockGeom);
@@ -2725,7 +2980,7 @@ window.__ModuleLoader__.load({
           }, t('dockClose'))
         ),
         h('div', { className: 'dshptk-dock-body' },
-          h(ErrorBoundary, null, h(PurgeSettingsPanel, { t, compact: true }))
+          h(ErrorBoundary, null, h(PurgeSettingsPanel, { t, compact: true, useSessions }))
         ),
         h('div', { className: 'dshptk-dock-resize-l', onMouseDown: startResize('left') }),
         h('div', { className: 'dshptk-dock-resize-r', onMouseDown: startResize('right') }),
@@ -2740,7 +2995,7 @@ window.__ModuleLoader__.load({
       return panel;
     }
 
-    function DockOverlay({ t }) {
+    function DockOverlay({ t, useSessions }) {
       useEffect(() => {
         injectCssOnce();
         let dead = false;
@@ -2792,7 +3047,7 @@ window.__ModuleLoader__.load({
 
       return h(React.Fragment, null,
         h(PurgeLauncher, { t }),
-        h(PurgeDock, { t }),
+        h(PurgeDock, { t, useSessions }),
         h(HeroNewSessionMount, { t }),
         h(TabRowPurgeMount, { t })
       );
@@ -2805,7 +3060,7 @@ window.__ModuleLoader__.load({
         name: 'shell.overlay',
         id: 'dsh-purge-tank-dock',
         order: 50,
-      }, () => h(ErrorBoundary, null, h(DockOverlay, { t }))));
+      }, (props) => h(ErrorBoundary, null, h(DockOverlay, { t, useSessions: props && props.useSessions }))));
       ctx.slots.inject('settings.section.icon', () => ctx.slots.register({
         name: 'settings.section.icon',
         id: 'dsh-purge-tank',
@@ -2817,7 +3072,27 @@ window.__ModuleLoader__.load({
         order: 45,
         label: () => t('nav'),
         locale: NS,
-      }, () => h(ErrorBoundary, null, h(PurgeSettingsPanel, { t }))));
+      }, (props) => h(ErrorBoundary, null, h(PurgeSettingsPanel, { t, useSessions: props && props.useSessions }))));
+
+      // 每对话开关：插件详情页（醒目横幅）+ 会话头部角落快捷开关 + 设置页/Dock 同步。
+      try {
+        ctx.slots.inject('plugins.detail.section', () => ctx.slots.register({
+          name: 'plugins.detail.section',
+          id: 'dsh-purge-tank-session-switch',
+          order: 10,
+          locale: NS,
+        }, (props) => h(ErrorBoundary, null, h(SessionSwitchDetailSection, Object.assign({}, props, { t })))));
+      } catch { /* 旧版宿主没有该 slot 时忽略 */ }
+      try {
+        // header.actions 是 list 槽，可与其他插件（原版预设标签、终端等）并存。
+        // corner 是 single 槽，已被右侧边栏 ExpandButton 占用，不能抢占。
+        ctx.slots.inject('conversation.session.header.actions', () => ctx.slots.register({
+          name: 'conversation.session.header.actions',
+          id: 'dsh-purge-tank-session-switch',
+          order: 900,
+          locale: NS,
+        }, (props) => h(ErrorBoundary, null, h(SessionSwitchQuickButton, Object.assign({}, props, { t })))));
+      } catch { /* 旧版宿主没有该 slot 时忽略 */ }
     }
 
     exports.name = name;

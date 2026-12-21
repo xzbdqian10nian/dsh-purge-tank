@@ -18,10 +18,21 @@ function run(command, args, cwd) {
     timeout: 90_000,
     env: { ...process.env, CI: 'true', COPYFILE_DISABLE: '1' },
     encoding: 'utf8',
+    // Windows 下 .cmd/.bat 包装器（pnpm/node）必须由 shell 解析。
+    shell: process.platform === 'win32' && /\.(cmd|bat)$/i.test(command),
   });
 }
 
 function ensureStopped(runtime) {
+  if (process.platform === 'win32') {
+    const image = path.basename(runtime.executable || 'DeepSeek Harness.exe');
+    const res = spawnSync('tasklist', ['/FI', `IMAGENAME eq ${image}`, '/NH'], { encoding: 'utf8', timeout: 10_000 });
+    const out = String(res.stdout || '');
+    if (res.status === 0 && out.toLowerCase().includes(image.toLowerCase())) {
+      throw Error('Quit all DeepSeek Harness Desktop windows and processes before deploying.');
+    }
+    return;
+  }
   const pattern = '^' + runtime.executable.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($| )';
   const status = spawnSync('/usr/bin/pgrep', ['-f', pattern]).status;
   if (status !== 1) throw Error('Quit all DeepSeek Harness Desktop windows and processes before deploying.');

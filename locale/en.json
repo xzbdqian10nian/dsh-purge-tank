@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DSH Purge Tank",
-    "description": "Safe system-prompt injection, default boilerplate identity stripping, tail anti-drift anchor, and floating UI dock for DeepSeek Harness Desktop and CLI."
+    "description": "Per-conversation (off by default) system-prompt injection, boilerplate identity stripping, tail anti-drift anchor, and floating UI dock for DeepSeek Harness Desktop 0.3.0-rc.4 and CLI 0.2.1-rc.3."
   }
 }
